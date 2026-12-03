@@ -1,0 +1,89 @@
+% Source for static/resume_zikaiwang.pdf.
+% Build: pdflatex resume_zikaiwang.tex && cp resume_zikaiwang.pdf ../static/
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[top=1.3cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\scshape}{}{0pt}{}[\vspace{-6pt}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% \entry{bold left}{right}{italic left}{italic right}
+\newcommand{\entry}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\par}
+% \pub{title}{venue}{authors}
+\newcommand{\pub}[3]{\textbf{#1}\hfill #2\\\textit{#3}\par\vspace{3pt}}
+\newcommand{\me}{\textbf{Zikai Wang}}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries Zikai Wang}\\[4pt]
+\href{mailto:wang.zikai1@northeastern.edu}{wang.zikai1@northeastern.edu} \textbar{}
+\href{https://khaiwang.github.io}{khaiwang.github.io} \textbar{}
+\href{https://github.com/khaiwang}{github.com/khaiwang} \textbar{}
+Boston, USA
+\end{center}
+\vspace{-6pt}
+
+\section{Research Interests}
+\textbf{Interpretability infrastructure.} I build white-box model inference and intervention systems:
+serving engines that let researchers read and edit the internals of large models during inference, at production scale.
+
+\section{Education}
+\entry{Northeastern University, Khoury College of Computer Sciences}{Boston, USA}
+      {Ph.D. in Computer Science. Advisors: Cheng Tan and David Bau}{Sep 2024 -- Present}
+\vspace{2pt}
+\entry{Renmin University of China, School of Information}{Beijing, China}
+      {M.S. in Computer Application Technology. Advisor: Yunpeng Chai}{Sep 2021 -- Jun 2024}
+\vspace{2pt}
+\entry{Renmin University of China, School of Information}{Beijing, China}
+      {B.S. in Data Science and Big Data Technology}{Sep 2017 -- Jun 2021}
+
+\section{Research Experience}
+\entry{Northeastern University and NDIF (National Deep Inference Fabric)}{Boston, USA}
+      {Graduate Research Assistant. Advisors: David Bau and Cheng Tan}{Sep 2024 -- Present}
+\begin{itemize}
+  \item \textbf{Model Intervention as a Service} (first author, OSDI'26 poster): an intervention layer over
+        production inference engines that gives programmable read and write access to activations, logits, and
+        generation steps while the engine keeps serving.
+  \item \textbf{NNsight on vLLM}: intervention code runs inside vLLM's scheduler and re-enters at each
+        execution phase. The system reconstructs tensor-parallel values for user code, resolves layers across
+        pipeline-parallel ranks lazily, and preserves continuous batching.
+  \item \textbf{NDIF serving backend}: the server behind NNsight's remote execution, which runs user-submitted
+        intervention code against large models on a shared GPU cluster. I work on model serving and deployment:
+        on-demand model loading and eviction, and container management for the serving stack. Brought up
+        Thinking Machines Lab's Inkling 2 Mini for remote white-box access on its release day.
+  \item \textbf{NNbench} (first author, arXiv 2026, \href{https://github.com/ndif-team/nnbench}{github.com/ndif-team/nnbench}): a
+        benchmark for white-box interpretability systems. From a survey of 156 interpretability works and 12
+        interpretability systems, it defines workloads over four primitive operations (readout, edit, gradient,
+        record) and four arrival patterns. It evaluates six interpretability systems on models from 4B to 72B
+        parameters, reporting which workloads each system supports and its performance against unmodified serving.
+\end{itemize}
+
+\section{Publications and Posters}
+\pub{NNbench: Benchmarking White-Box Interpretability Systems}{arXiv 2026}
+    {\me, Jaden Fried Fiotto-Kaufman, Adam Belfki, Gabriele Sarti, Emma Bortz, Cheng Tan, David Bau}
+\pub{Model Intervention as a Service}{OSDI'26 Poster}
+    {\me, Jaden Fiotto-Kaufman, Adam Belfki, Michael Ripa, Gabriele Sarti, Emma Bortz, Cheng Tan, David Bau}
+\pub{Beyond Pass Rate: A Hierarchy of Behavioral Consistency for LLM Agents}{SCCP'26 (with VLDB)}
+    {Tian Lu*, \me*, Cheng Tan \quad (* equal contribution)}
+\pub{Towards Robustness: A Critique of Current Vector Database Assessments}{arXiv 2025}
+    {\me, Qianxi Zhang, Baotong Lu, Qi Chen, Cheng Tan}
+\pub{Rethink the Linearizability Constraints of Raft for Distributed Systems}{TKDE 2023}
+    {Yangyang Wang, \me, Yunpeng Chai, Xin Wang}
+\pub{Rethink the Linearizability Constraints of Raft for Distributed Key-Value Stores}{ICDE'21}
+    {Yangyang Wang, \me, Yunpeng Chai, Xin Wang}
+\vspace{-3pt}
+
+\section{Earlier Experience: Data Systems}
+\textbf{Microsoft Research Asia}, Research Intern. Robustness of vector indexes.\hfill May 2024 -- Aug 2024\\
+\textbf{TU Darmstadt}, Research Intern. Transactional database on RDMA-based disaggregated shared caching.\hfill Mar 2023 -- May 2024\\
+\textbf{Tencent}, Research Intern. Heterogeneous replicas and storage model for the TDSQL3 HTAP database.\hfill Sep 2020 -- Sep 2022\\
+\textbf{Renmin University of China}, Research Intern. Raft optimizations for distributed key-value stores.\hfill Mar 2020 -- Oct 2020
+
+\end{document}
